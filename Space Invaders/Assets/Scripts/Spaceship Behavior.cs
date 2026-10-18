@@ -18,6 +18,7 @@ public class SpaceshipBehavior : MonoBehaviour
     private void Start()
     {
         _rb = GetComponent<Rigidbody2D>();
+        _source = GetComponent<AudioSource>();
     }
 
     private void FixedUpdate()
@@ -46,7 +47,9 @@ public class SpaceshipBehavior : MonoBehaviour
                     _projectileSpawnPoint.position, 
                     _projectileSpawnPoint.rotation,
                     _projectileParent);
+                _source.PlayOneShot(_shoot);
             }
+            
         }
         
     }

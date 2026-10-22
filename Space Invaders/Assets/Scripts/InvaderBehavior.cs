@@ -3,15 +3,33 @@ using UnityEngine;
 
 public class InvaderBehavior : MonoBehaviour
 {
-    [SerializeField] private AudioClip _hit;
+   
     private AudioSource _source;
     [SerializeField] private float _invaderSpeed = 1.0f;
+    [SerializeField] private AudioClip _hit;
+    [SerializeField] private AudioClip _damage;
+  
+    
+    private void Start()
+    {
+        _source = GetComponent<AudioSource>();
+    }
     void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Projectile"))
         {
-            Destroy(gameObject);
+            _source.PlayOneShot(_hit);
+            Invoke(nameof(DestroyInvader), _hit.length);
         }
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            Destroy(gameObject);
+            GameBehavior.Instance.Health -= 1;
+        }
+    }
+    private void DestroyInvader()
+    {
+        Destroy(gameObject);
     }
 
     private void Update()
@@ -23,8 +41,9 @@ public class InvaderBehavior : MonoBehaviour
     {
         if (other.gameObject.CompareTag("DeleteEnemy"))
         {
-            Destroy(gameObject);
             GameBehavior.Instance.Health -= 1;
+            _source.PlayOneShot(_damage);
+            Invoke(nameof(DestroyInvader), _damage.length);
         }
     }
 }

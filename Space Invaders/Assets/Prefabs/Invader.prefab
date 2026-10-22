@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: -3384235212722417383}
   - component: {fileID: 8967322297941814077}
   - component: {fileID: 7613238753705309347}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Invader
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -145,8 +145,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8795ef4b1ea12417ab6c6f1cee810652, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InvaderBehavior
-  _hit: {fileID: 8300000, guid: 57f8e5e79098f422a87d342968723e6d, type: 3}
   _invaderSpeed: 5
+  _hit: {fileID: 8300000, guid: 16ce7315fff2846c08fb72e54b1bf027, type: 3}
+  _damage: {fileID: 8300000, guid: 57f8e5e79098f422a87d342968723e6d, type: 3}
 --- !u!50 &8967322297941814077
 Rigidbody2D:
   serializedVersion: 5

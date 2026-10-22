@@ -751,6 +751,7 @@ GameObject:
   m_Component:
   - component: {fileID: 854713169}
   - component: {fileID: 854713168}
+  - component: {fileID: 854713170}
   m_Layer: 0
   m_Name: Game Manager
   m_TagString: Untagged
@@ -777,7 +778,7 @@ MonoBehaviour:
   _powerUpPrefab: {fileID: 4057953053014458585, guid: cc5715466619446b4a6535333bc4e6e9, type: 3}
   _powerUpParent: {fileID: 1382510141}
   _powerUpSpawnBounds: {x: 1, y: 4.5}
-  _powerUpSpawnProbablity: 0.01
+  _powerUpSpawnProbablity: 0.0013
 --- !u!4 &854713169
 Transform:
   m_ObjectHideFlags: 0
@@ -793,6 +794,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &854713170
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 854713167}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2fc2497f62684783b30a829666633a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuitGame
 --- !u!1 &932545136
 GameObject:
   m_ObjectHideFlags: 0
@@ -886,6 +899,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
   invaderPrefab: {fileID: 653743485441883999, guid: febc1a5a5a6694f87abfd341dc825ef1, type: 3}
   invaderInterval: 1
+  invaderLPrefab: {fileID: 8599888129919346293, guid: ca5117950467d40ad8c3e849747f5432, type: 3}
+  invaderIntervalL: 5
+  invaderSPrefab: {fileID: 162556538862717441, guid: fb0facaa786b44f109d83985e9556d8a, type: 3}
+  invaderIntervalS: 10
 --- !u!1 &967794043
 GameObject:
   m_ObjectHideFlags: 0
@@ -1380,7 +1397,7 @@ GameObject:
   - component: {fileID: 1962006583}
   m_Layer: 0
   m_Name: Spaceship
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1547,11 +1564,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpaceshipBehavior
   _speed: 5
-  CanShoot: 1
   rightDirection: 275
   leftDirection: 276
-  _shootKey: 32
   _shoot: {fileID: 8300000, guid: 42054302a6236407dbbe05e182baa9b7, type: 3}
+  _damage: {fileID: 8300000, guid: 57f8e5e79098f422a87d342968723e6d, type: 3}
+  _cooldowncounter: 0.5
+  CanShoot: 1
   _projectilePrefab: {fileID: 1062749626982283401, guid: 572155d5f2ea54e2ba21a152f2d372b0, type: 3}
   _projectileSpawnPoint: {fileID: 967794044}
   _projectileParent: {fileID: 1743730825}

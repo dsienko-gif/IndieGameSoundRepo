@@ -5,11 +5,9 @@ using UnityEngine.SceneManagement;
 public class GameBehavior : MonoBehaviour
 {
     private SpaceshipBehavior _spaceship;
-    [SerializeField] private float _powerUpDuration = 10f;
     [SerializeField] private TMP_Text scoreUI;
-    
     private int _score;
-
+    public bool CanShoot = false;
     public static GameBehavior Instance;
     
    
@@ -35,7 +33,7 @@ public class GameBehavior : MonoBehaviour
     [SerializeField] private GameObject _powerUpPrefab;
     [SerializeField] private Transform _powerUpParent;
     private GameObject _powerUp;
-
+    [SerializeField] private float _powerUpDuration = 10f;
     [SerializeField] private Vector2 _powerUpSpawnBounds = new Vector2(7.0f, 4.5f);
 
     [SerializeField, Range(0.0000001f, 0.01f)] private float _powerUpSpawnProbablity = 0.0001f;
@@ -78,7 +76,8 @@ public class GameBehavior : MonoBehaviour
     }
 
     void Start()
-    {  
+    {
+        CanShoot = false;
         {
             _spaceship = GetComponent<SpaceshipBehavior>();
         }
@@ -142,19 +141,18 @@ public class GameBehavior : MonoBehaviour
     {
         Health = 3;
     }
-  
     public IEnumerator PowerUp()
     {
-        if (_spaceship.CanShoot)
+        if (!CanShoot)
         {
             yield break;
         }
 
-        _spaceship.CanShoot = true;
-        
+        CanShoot = true;
+
         yield return new WaitForSeconds(_powerUpDuration);
 
-        _spaceship.CanShoot = false;
+        CanShoot = false;
 
     }
 

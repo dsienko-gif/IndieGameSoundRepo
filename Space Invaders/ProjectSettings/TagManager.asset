@@ -10,15 +10,17 @@ TagManager:
   - Spawner
   - Projectile
   - Enemy
+  - EnemyL
+  - Powerup
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - EnemyL
   - Water
   - UI
-  - 
-  - 
+  - Enemy
+  - EnemyS
   - 
   - 
   - 

@@ -17,11 +17,8 @@ public class PickupBehavior : MonoBehaviour
 
         if (projRB)
         {
-            GameBehavior.Instance.PowerUp(
-               // projRB.linearVelocityX >= 0.0f ? 0 : 1
-            );
+            GameBehavior.Instance.PowerUp();
         }
-        
         Destroy(gameObject);
     }
 }

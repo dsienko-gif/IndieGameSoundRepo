@@ -181,3 +181,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileBehavior
   _projectileSpeed: 10
+  _shootKey: 32
+  _PowerUp: 1
+  _poweruptimer: 0
+  _projectilePrefab: {fileID: 1062749626982283401}
+  _projectileSpawnPoint: {fileID: 0}
+  _projectileParent: {fileID: 0}
